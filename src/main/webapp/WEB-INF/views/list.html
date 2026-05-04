@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Sinh vien</title>
+</head>
+<body>
+<h2>Danh Sách Sinh vien</h2>
+
+<div th:if="${success}" th:text="${success}" style="color: green; font-weight: bold;"></div>
+<div th:if="${error}" th:text="${error}" style="color: red; font-weight: bold;"></div>
+<br>
+<form th:action="@{/students/list}" method="get">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên hoặc mã..." style="width: 250px;" />
+    <input type="hidden" name="sortBy" th:value="${sortBy}" />
+    <input type="hidden" name="sortDir" th:value="${sortDir}" />
+    <button type="submit">Tìm kiếm</button>
+    <a th:href="@{/students/list}">Xóa bộ lọc</a>
+</form>
+<br>
+
+<table>
+    <thead>
+    <tr>
+        <th>STT</th>
+        <th>
+            <a th:href="@{/students/list(keyword=${keyword}, sortBy='studentCode', sortDir=${sortBy == 'studentCode' && sortDir == 'asc' ? 'desc' : 'asc'}, page=${currentPage})}">
+                Mã sinh viên <span th:if="${sortBy == 'studentCode'}" th:text="${sortDir == 'asc' ? 'A' : 'D'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/students/list(keyword=${keyword}, sortBy='fullName', sortDir=${sortBy == 'fullName' && sortDir == 'asc' ? 'desc' : 'asc'}, page=${currentPage})}">
+                Họ và Tên <span th:if="${sortBy == 'fullName'}" th:text="${sortDir == 'asc' ? 'A' : 'D'}"></span>
+            </a>
+        </th>
+        <th>Ngày sinh</th>
+        <th>Lớp</th>
+        <th>
+            <a th:href="@{/students/list(keyword=${keyword}, sortBy='averageScore', sortDir=${sortBy == 'averageScore' && sortDir == 'asc' ? 'desc' : 'asc'}, page=${currentPage})}">
+                Điểm TB <span th:if="${sortBy == 'averageScore'}" th:text="${sortDir == 'asc' ? 'A' : 'D'}"></span>
+            </a>
+        </th>
+        <th>Địa chỉ</th>
+        <th colspan="2">Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student, index : ${list}">
+        <td th:text="${(currentPage - 1) * 5 + index.count}"></td>
+        <td th:text="${student.studentCode}"></td>
+        <td th:text="${student.fullName}"></td>
+        <td th:text="${student.birthDate}"></td>
+        <td th:text="${student.className}"></td>
+        <td th:text="${student.averageScore}"></td>
+        <td th:text="${student.address}"></td>
+
+        <td>
+            <a th:href="@{/students/detail/{id}(id=${student.id})}">Sửa</a>
+        </td>
+        <td>
+            <a th:href="@{/students/delete/{id}(id=${student.id})}"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<div th:if="${totalPages > 1}">
+    <span>Trang: </span>
+    <span th:each="i : ${#numbers.sequence(1, totalPages)}">
+        <a th:if="${i != currentPage}" 
+           th:href="@{/students/list(keyword=${keyword}, sortBy=${sortBy}, sortDir=${sortDir}, page=${i})}" 
+           th:text="${i}"></a>
+        <span th:if="${i == currentPage}" th:text="${i}" style="font-weight: bold; text-decoration: underline;"></span>
+        &nbsp;
+    </span>
+</div>
+
+</body>
+</html>

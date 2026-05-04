@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh sửa Sinh Viên</title>
+</head>
+<body>
+<h2>Chỉnh sửa thông tin sinh viên</h2>
+
+<div th:if="${error}" th:text="${error}" style="color: red; font-weight: bold;"></div>
+<br>
+
+<form th:action="@{/students/update}" th:object="${student}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label>Mã sinh viên:</label>
+        <input type="text" th:field="*{studentCode}" />
+    </div>
+
+    <div>
+        <label>Họ và Tên:</label>
+        <input type="text" th:field="*{fullName}" />
+    </div>
+
+    <div>
+        <label>Ngày sinh:</label>
+        <input type="date" th:field="*{birthDate}" />
+    </div>
+
+    <div>
+        <label>Lớp:</label>
+        <input type="text" th:field="*{className}" />
+    </div>
+
+    <div>
+        <label>Điểm trung bình:</label>
+        <input type="number" step="0.1" th:field="*{averageScore}" />
+    </div>
+
+    <div>
+        <label>Địa chỉ:</label>
+        <input type="text" th:field="*{address}" />
+    </div>
+
+    <br>
+    <button type="submit">Lưu thay đổi</button>
+    <a th:href="@{/students/list}">Hủy</a>
+</form>
+</body>
+</html>
